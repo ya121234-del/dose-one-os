@@ -10,3 +10,10 @@ Android Studio / JDK17 / SDK35 / Gradle 8.9 / AGP8.7.3. Gradle wrapper 미포함
 5. Wi-Fi/핫스팟 동시 연결 확인. 온라인 업데이트는 아직 없음.
 ## 검증 범위
 JS 구문 및 UUID/상태 문자열 일치 정적 검사만. Android SDK/Gradle/Arduino CLI 부재로 APK와 펌웨어 컴파일 및 실물 검증 미실시. 앱을 닫으면 연결 종료. 첫 검색 대상이 같은 UUID를 가진 시험 장치이므로 실제 기기 제어 전 인증 및 사용자 선택 필요. 권한 거부 후 Android 설정에서 권한 허용 필요. 자동 재검색은 앱 전면 실행 중에만 동작하도록 작성.
+
+## 배포본 0.5-lab (versionCode 9)
+- 설치 페이지: https://ya121234-del.github.io/dose-one-os/ · APK: https://ya121234-del.github.io/dose-one-os/dose-one-9.apk
+- 업데이트 manifest: https://ya121234-del.github.io/dose-one-os/manifest (서명: `manifest.sig`, RSA-3072 / SHA-256)
+- 배포 파일은 `gh-pages` 브랜치(사이트 루트)와 `main`의 `docs/`에 있습니다. 앱 서명키와 매니페스트 개인키는 저장소에 두지 않습니다(배포 담당자 보관).
+- 빌드: JDK17 · SDK 35 · build-tools 35.0.0 · Gradle 8.9 · AGP 8.7.3 으로 `release/prepare.py` → `assembleRelease` → `zipalign`/`apksigner` → `release/package.py` 순서로 만들었습니다. `targetSdk 32`는 의도된 값이며, 릴리스 lint의 ExpiredTargetSdkVersion 중단만 `lint { checkReleaseBuilds false; abortOnError false }`로 껐습니다.
+- GitHub Actions 자동화를 쓰려면 `release/release.yml.example`을 `.github/workflows/release.yml`로 옮기고 저장소 secrets(`APK_KEY_B64`, `APK_PASSWORD`, `MANIFEST_KEY_B64`)와 variable(`DOSE_PUBLIC_KEY`)를 등록해야 합니다.
