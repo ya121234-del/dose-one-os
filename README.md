@@ -11,6 +11,11 @@ Android Studio / JDK17 / SDK35 / Gradle 8.9 / AGP8.7.3. Gradle wrapper 미포함
 ## 검증 범위
 JS 구문 및 UUID/상태 문자열 일치 정적 검사만. Android SDK/Gradle/Arduino CLI 부재로 APK와 펌웨어 컴파일 및 실물 검증 미실시. 앱을 닫으면 연결 종료. 첫 검색 대상이 같은 UUID를 가진 시험 장치이므로 실제 기기 제어 전 인증 및 사용자 선택 필요. 권한 거부 후 Android 설정에서 권한 허용 필요. 자동 재검색은 앱 전면 실행 중에만 동작하도록 작성.
 
+## 배포본 0.6.1-tablet-lab (versionCode 11)
+- 설치 페이지: https://ya121234-del.github.io/dose-one-os/ · APK: https://ya121234-del.github.io/dose-one-os/dose-one-11.apk
+- 0.6.1 변경: 앱 전체(대기 화면·홈·복용·루틴·카트리지·기록·설정·입력 폼·배지·목록·버튼)를 딥 차콜(`#0e0d0c`) + 웜 앰버/테라코타 앰비언트 글래스 UI로 전면 리디자인. Pretendard 가변 폰트(`assets/fonts/PretendardVariable.woff2`)를 내장해 오프라인에서도 서체가 유지됩니다. 기능·저장 키(`dose-one-preview-v1`)·Android JS 브릿지·물리 배출 잠금 / 읽기 전용 BLE 프로토콜은 0.6과 동일합니다.
+- APK 크기 2,077,407 B (내장 폰트 2,057,688 B 포함).
+
 ## 배포본 0.6-tablet-lab (versionCode 10)
 - 설치 페이지: https://ya121234-del.github.io/dose-one-os/ · APK: https://ya121234-del.github.io/dose-one-os/dose-one-10.apk
 - 0.6 변경: 크림/올리브 패널 UI, 전용 런처(HOME/DEFAULT intent-filter), 전체화면(immersive), 8인치 태블릿 뷰포트, 설정 화면에서 기본 홈 앱·Wi-Fi/핫스팟·Bluetooth·기기 재검색·온라인 업데이트·Android 시스템 설정 이동. 부팅 자동 실행은 `BOOT_COMPLETED` 리시버 없이 기본 홈 앱 지정에만 의존합니다.
