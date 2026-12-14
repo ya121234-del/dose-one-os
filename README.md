@@ -11,8 +11,12 @@ Android Studio / JDK17 / SDK35 / Gradle 8.9 / AGP8.7.3. Gradle wrapper 미포함
 ## 검증 범위
 JS 구문 및 UUID/상태 문자열 일치 정적 검사만. Android SDK/Gradle/Arduino CLI 부재로 APK와 펌웨어 컴파일 및 실물 검증 미실시. 앱을 닫으면 연결 종료. 첫 검색 대상이 같은 UUID를 가진 시험 장치이므로 실제 기기 제어 전 인증 및 사용자 선택 필요. 권한 거부 후 Android 설정에서 권한 허용 필요. 자동 재검색은 앱 전면 실행 중에만 동작하도록 작성.
 
+## 배포본 0.6-tablet-lab (versionCode 10)
+- 설치 페이지: https://ya121234-del.github.io/dose-one-os/ · APK: https://ya121234-del.github.io/dose-one-os/dose-one-10.apk
+- 0.6 변경: 크림/올리브 패널 UI, 전용 런처(HOME/DEFAULT intent-filter), 전체화면(immersive), 8인치 태블릿 뷰포트, 설정 화면에서 기본 홈 앱·Wi-Fi/핫스팟·Bluetooth·기기 재검색·온라인 업데이트·Android 시스템 설정 이동. 부팅 자동 실행은 `BOOT_COMPLETED` 리시버 없이 기본 홈 앱 지정에만 의존합니다.
+
 ## 배포본 0.5-lab (versionCode 9)
-- 설치 페이지: https://ya121234-del.github.io/dose-one-os/ · APK: https://ya121234-del.github.io/dose-one-os/dose-one-9.apk
+- APK: https://ya121234-del.github.io/dose-one-os/dose-one-9.apk (이전 버전, `docs/`·`gh-pages`에 보관)
 - 업데이트 manifest: https://ya121234-del.github.io/dose-one-os/manifest (서명: `manifest.sig`, RSA-3072 / SHA-256)
 - 배포 파일은 `gh-pages` 브랜치(사이트 루트)와 `main`의 `docs/`에 있습니다. 앱 서명키와 매니페스트 개인키는 저장소에 두지 않습니다(배포 담당자 보관).
 - 빌드: JDK17 · SDK 35 · build-tools 35.0.0 · Gradle 8.9 · AGP 8.7.3 으로 `release/prepare.py` → `assembleRelease` → `zipalign`/`apksigner` → `release/package.py` 순서로 만들었습니다. `targetSdk 32`는 의도된 값이며, 릴리스 lint의 ExpiredTargetSdkVersion 중단만 `lint { checkReleaseBuilds false; abortOnError false }`로 껐습니다.

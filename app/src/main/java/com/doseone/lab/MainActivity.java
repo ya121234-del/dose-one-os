@@ -7,6 +7,9 @@ import android.content.pm.PackageManager;
 import android.os.*;
 import android.webkit.*;
 import android.view.WindowManager;
+import android.view.View;
+import android.content.Intent;
+import android.provider.Settings;
 import java.util.*;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
@@ -20,18 +23,28 @@ public class MainActivity extends Activity {
     String state="기기 연결 안 됨";
     @Override public void onCreate(Bundle b){super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        updater=new UpdateClient(this); web=new WebView(this); web.getSettings().setJavaScriptEnabled(true); web.getSettings().setDomStorageEnabled(true);
+        immersive(); updater=new UpdateClient(this); web=new WebView(this); web.setWebChromeClient(new WebChromeClient()); web.getSettings().setUseWideViewPort(true); web.getSettings().setLoadWithOverviewMode(false); web.getSettings().setJavaScriptEnabled(true); web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false); web.getSettings().setAllowContentAccess(false);
         web.setWebViewClient(new WebViewClient(){@Override public void onPageFinished(WebView v,String url){show(state);}
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}});
-        web.addJavascriptInterface(new Object(){@JavascriptInterface public void checkUpdate(){h.post(()->updater.check());}},"DoseUpdate"); setContentView(web); web.loadUrl("file:///android_asset/index.html");
+        web.addJavascriptInterface(new Object(){@JavascriptInterface public void checkUpdate(){h.post(()->updater.check());}
+        @JavascriptInterface public void homeSettings(){h.post(()->openSetting(Settings.ACTION_HOME_SETTINGS));}
+        @JavascriptInterface public void wifiSettings(){h.post(()->openSetting(Settings.ACTION_WIFI_SETTINGS));}
+        @JavascriptInterface public void bluetoothSettings(){h.post(()->openSetting(Settings.ACTION_BLUETOOTH_SETTINGS));}
+        @JavascriptInterface public void retryLink(){h.post(()->{asked=false;reset();begin();});}
+        @JavascriptInterface public void systemSettings(){h.post(()->openSetting(Settings.ACTION_SETTINGS));}},"DoseUpdate"); setContentView(web); web.loadUrl("file:///android_asset/index.html");
         BluetoothManager m=(BluetoothManager)getSystemService(BLUETOOTH_SERVICE); adapter=m==null?null:m.getAdapter();
     }
+    private void immersive(){
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+    }
+    @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus)immersive();}
+    private void openSetting(String action){try{startActivity(new Intent(action));}catch(android.content.ActivityNotFoundException e){startActivity(new Intent(Settings.ACTION_SETTINGS));}}
     void show(String s){state=s; if(web!=null)web.evaluateJavascript("window.doseLink && window.doseLink("+JSONObject.quote(s)+")",null);}
     String[] permissions(){return Build.VERSION.SDK_INT>=31?new String[]{Manifest.permission.BLUETOOTH_SCAN,Manifest.permission.BLUETOOTH_CONNECT}:new String[]{Manifest.permission.ACCESS_FINE_LOCATION};}
     boolean allowed(){for(String p:permissions())if(checkSelfPermission(p)!=PackageManager.PERMISSION_GRANTED)return false;return true;}
-    @Override protected void onResume(){super.onResume();active=true;begin();}
-    @Override protected void onPause(){active=false;reset();super.onPause();}
+    @Override protected void onResume(){super.onResume();immersive();active=true;begin();}
+    @Override protected void onPause(){active=false;reset();state="기기 연결 안 됨";super.onPause();}
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(active)begin();}
     void begin(){if(!active||gatt!=null||scanning)return;
         if(!allowed()){show("블루투스 권한 필요");if(!asked){asked=true;requestPermissions(permissions(),1);}return;}
