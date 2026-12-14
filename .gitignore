@@ -1,0 +1,10 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.p12
+*.pem
+*.key
+*.b64
+.secrets/
+dist/

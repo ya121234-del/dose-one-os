@@ -1,0 +1,4 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.doseone.lab'; compileSdk 35
+ defaultConfig { applicationId 'com.doseone.lab'; minSdk 23; targetSdk 32; versionCode 8; versionName '0.4-update-lab' }
+}
