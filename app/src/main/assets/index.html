@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0e0d0c">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f4ed">
 <title>DOSE ONE</title>
 <style>
 @font-face{
@@ -403,6 +403,34 @@ nav button.active{
   #date{display:none}
   .linkpill{max-width:52vw}
 }
+ 
+/* Wellness: native-feeling, low-cost static surfaces */
+:root{--ink:#252a25;--ink-dim:#60695e;--ink-faint:#70796d;--amber:#53684d;--surface:#fff;--line:#dce0d6;--line-soft:#e6e8e0;--paper:#263d30;--paper-ink:#fff;--r-lg:24px}
+body{background:#f4f4ed;font-size:clamp(14px,2.2vh,19px);letter-spacing:-.025em}
+body::before{background:none}
+header{padding:16px 24px}.brand{letter-spacing:.22em;font-size:13px}.mark{background:#75836c;box-shadow:none}
+.linkpill{background:#fff;border-color:#dce0d6;color:#53604e}.linkdot{background:#a59983;box-shadow:none}.linkdot.on{background:#568458;box-shadow:none}
+main{padding:0 24px 12px}main.home{grid-template-columns:1.3fr 1fr;grid-template-rows:minmax(0,1fr);gap:18px}
+.panel{background:#fff;border:1px solid #e1e4da;box-shadow:none;padding:24px;gap:12px}
+.hero{background:#e0e7d9;border:0}.hero-main{gap:12px}.eyebrow{color:#52644e;font-size:12px;letter-spacing:.16em}
+h1{font-size:clamp(24px,5.4vh,44px);font-weight:650;line-height:1.18}.panel h2{color:#5b6759;font-size:14px;letter-spacing:0}
+.time,.time.empty{background:none;color:#293c30;-webkit-text-fill-color:#293c30;font-weight:500;font-size:clamp(38px,12vh,100px)}
+.sub,.muted,.row,.slot b,.slot small,.unit{font-size:clamp(13px,2.1vh,18px);color:#586257}
+.hero-note{color:#52604e;border-color:#bfcbb8;white-space:normal;font-size:12px}
+.slot{background:#f3f4ee;border:0}.capsule{background:linear-gradient(90deg,#f0dbb7 50%,#8f9c79 50%);box-shadow:none}
+button{background:#fff;border:1px solid #d5dbd1;color:#344332;min-height:48px;font-weight:550;border-radius:16px;font-size:16px}
+button:hover{background:#f0f2eb}.primary,.primary:hover{background:#304a37;color:#fff;border:0}.ghost{color:#465844;border-color:#d3d9ce}.ghost:hover{color:#293c30;background:#eef1e8}
+input{background:#f9faf6;border-color:#d5dbd1;color:#252a25;color-scheme:light;font-size:16px;min-height:44px}input::placeholder{color:#70796d}input:hover,input:focus{background:#fff;color:#252a25}
+nav{background:transparent;border:0;margin:0 24px 12px;padding:0;gap:8px}nav button{background:transparent;color:#657060;min-height:48px;font-size:14px}nav button.active{background:#dce5d6;border:0;color:#29432e}nav button:hover{color:#29432e;background:#e4e9df}
+.badge,.lock{background:#f3e8d7;color:#704b22;border:0;font-size:13px}.dot,.dot.off{background:#a48b65;box-shadow:none}
+.screen{background:radial-gradient(ellipse at 86% 90%,#f6ad59 0%,#bc644f 22%,transparent 60%),radial-gradient(ellipse at 10% 0%,#77629a,transparent 70%),#242339;color:#fff}
+.st-clock{background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;font-weight:350;letter-spacing:-.055em}
+.st-brand,.st-next,.st-link{color:#fff}.st-wake{color:#fff;background:#ffffff16;border-color:#ffffff55}
+.well-label{font-size:13px;font-weight:650;color:#53684d}.well-side{justify-content:center}.well-side .row{padding:12px 0}.well-note{font-size:14px;color:#586257}
+.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.moods button[aria-pressed=true]{background:#dce5d6;border-color:#83977b}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.day{text-align:center;padding:12px 4px;background:#f3f4ee;border-radius:12px;font-size:13px}.day b{display:block;font-size:20px;margin:4px 0}.day.done{background:#dce5d6}.day.today{outline:2px solid #74886a}
+@media(max-height:520px){header{padding:8px 14px}main{padding:0 12px 8px}.panel{padding:12px;gap:8px}h1{font-size:24px}.time{font-size:44px}.hero-main{gap:5px}button{min-height:44px;font-size:14px}nav{margin:0 12px 6px}nav button{min-height:44px;font-size:12px}.moods button{font-size:13px}.hero-note{display:block}.sub,.muted,.row{font-size:13px}}
+@media(orientation:portrait){main.home{display:flex;overflow:auto}.hero{min-height:240px}nav{margin:0 8px 8px;gap:2px}nav button{font-size:11px}.moods{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -428,7 +456,7 @@ nav button.active{
 <script>
 const KEY='dose-one-preview-v1';
 const tabs=['홈','복용','루틴','카트리지','기록','설정'];
-let tab='홈', link='기기 연결 안 됨';
+let stage=0, mood='좋아요'; const moods=['좋아요','피곤해요','수면 부족','운동했어요','스트레스','기록 안 함']; let tab='홈', link='기기 연결 안 됨';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let data={slots:Array.from({length:6},()=>({name:'',qty:0})),routines:[],history:[]};
@@ -454,7 +482,7 @@ function setLink(s){
   document.querySelectorAll('.linkState').forEach(e=>e.textContent=s);
 }
 window.doseLink=setLink;
-function go(t){tab=t;render()}
+function go(t){tab=t;stage=0;render()}
 function tick(){
   const d=new Date(), n=next();
   $('#date').textContent=d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
@@ -472,6 +500,7 @@ function normTime(v){
   if(h>23||mi>59)return '';
   return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');
 }
+function week(){const now=new Date(), start=new Date(now);start.setDate(now.getDate()-(now.getDay()+6)%7);return '<div class="week">'+Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);const today=d.toDateString()===now.toDateString(), done=(Array.isArray(data.wellness)?data.wellness:[]).some(x=>new Date(x.date).toDateString()===d.toDateString());return '<div class="day '+(today?'today ':'')+(done?'done':'')+'">'+['월','화','수','목','금','토','일'][i]+'<b>'+d.getDate()+'</b>'+(done?'시험':'—')+'</div>'}).join('')+'</div>'}
 function render(){
   const n=next();
   const total=data.slots.reduce((a,x)=>a+(Number(x.qty)||0),0);
@@ -479,58 +508,14 @@ function render(){
   const main=$('#main');
   main.className=tab==='홈'?'home':'';
   let s='';
-  if(tab==='홈')s=
-    `<section class="panel hero">
-      <div class="hero-main">
-        <div class="eyebrow">NEXT DOSE</div>
-        <h1>다음 복용 일정</h1>
-        <div class="time" id="nextTime">${esc(n.time)}</div>
-        <p class="sub" id="nextName">${esc(n.day+' '+n.name)}</p>
-        <div class="hero-note">${data.routines.length}개 일정 · 잔여 ${esc(total)}정 · 물리 배출 잠금</div>
-      </div>
-      <button class="primary wide" data-go="복용">복용 관리</button>
-    </section>
-    <section class="panel">
-      <h2>카트리지 · 6개</h2>
-      <div class="slots">${data.slots.map((x,i)=>`<div class="slot"><i class="capsule"></i><b>${esc(x.name||'미등록')}</b><small>${i+1}번 · ${esc(x.qty)}정</small></div>`).join('')}</div>
-    </section>
-    <section class="panel">
-      <h2>오늘의 루틴${data.routines.length?' · '+data.routines.length:''}</h2>
-      <div class="rows">${data.routines.length?data.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${esc(x.time)}</b></div>`).join(''):'<p class="muted">복용 일정을 등록하세요.</p>'}</div>
-      <button class="ghost wide" data-go="루틴">일정 관리</button>
-    </section>
-    <section class="panel">
-      <h2>기기 상태</h2>
-      <div class="status"><i class="dot"></i><span class="linkState"></span></div>
-      <span class="badge">시험 모드 · 물리 배출 잠금</span>
-      <div class="rows opt">
-        <div class="row"><span>프로토콜</span><b>BLE 읽기 전용</b></div>
-        <div class="row"><span>남은 수량</span><b>${esc(total)}정</b></div>
-        <div class="row"><span>최근 기록</span><b>${data.history.length?data.history.length+'건':'없음'}</b></div>
-      </div>
-      <button class="ghost wide" id="sleep">시계 화면</button>
-    </section>`;
-  if(tab==='복용')s=
-    `<section class="panel hero dose">
-      <div class="dose-grid">
-        <div class="dose-main">
-          <div class="eyebrow">DOSE CONTROL</div>
-          <h1>복용 관리</h1>
-          <div class="time" id="doseTime">${esc(n.time)}</div>
-          <p class="sub">${esc(n.day+' '+n.name)}</p>
-        </div>
-        <div class="dose-side">
-          <div class="lock"><i class="dot off"></i><span>실제 배출 잠금 상태</span></div>
-          <p class="muted">가상 시험은 실제 복용 또는 재고 차감으로 기록되지 않습니다.</p>
-          <div class="rows">
-            <div class="row"><span>연결</span><span class="linkState"></span></div>
-            <div class="row"><span>모드</span><b>가상 시험</b></div>
-            <div class="row"><span>남은 수량</span><b>${esc(total)}정</b></div>
-          </div>
-        </div>
-      </div>
-      <button class="primary wide" id="test">가상 시험 기록</button>
-    </section>`;
+  if(tab==='홈')s=`
+    <section class="panel hero"><div class="hero-main"><div class="eyebrow">YOUR DAILY WELLNESS</div><h1>오늘의 건강 루틴</h1><div class="time" id="nextTime">${esc(n.time)}</div><p class="sub" id="nextName">${esc(n.day+' '+n.name)}</p><p class="hero-note">나에게 맞는 일상을 차근차근 만들어 보세요.</p></div><button class="primary wide" data-go="복용">오늘의 루틴 시작</button></section>
+    <section class="panel well-side"><div class="well-label">나의 DOSE ONE</div><h2>영양제 및 기기 관리</h2><div class="rows"><div class="row"><span>등록한 영양제</span><b>${data.slots.filter(x=>x.name).length}종 / 6</b></div><div class="row"><span>예상 잔여 수량</span><b>${esc(total)}정</b></div><div class="row"><span>복용 일정</span><b>${data.routines.length}개</b></div><div class="row"><span>기기 상태</span><span class="linkState"></span></div></div><span class="badge">시험 모드 · 실제 배출 잠금</span><button class="ghost wide" id="sleep">대기 화면</button></section>`;
+  if(tab==='복용'){
+    if(stage===0)s=`<section class="panel"><div class="eyebrow">01 / CHECK IN</div><h1>오늘 컨디션은 어떤가요?</h1><p class="sub">상태를 기록하고 등록된 영양제 구성을 확인하세요.</p><div class="moods">${moods.map(m=>`<button data-mood="${esc(m)}" aria-pressed="${m===mood}">${esc(m)}</button>`).join('')}</div><p class="well-note">컨디션 기록으로 복용량이 자동 변경되지는 않습니다.</p><button class="primary wide" id="review">루틴 확인</button></section>`;
+    if(stage===1)s=`<section class="panel"><div class="eyebrow">02 / YOUR ROUTINE</div><h1>등록된 영양제</h1><p class="sub">컨디션 · ${esc(mood)} / 다음 일정 · ${esc(n.time)}</p><div class="rows">${data.slots.filter(x=>x.name).map(x=>`<div class="row"><span>${esc(x.name)}</span><b>잔량 ${esc(x.qty)}정</b></div>`).join('')||'<p class="muted">카트리지 메뉴에서 영양제를 먼저 등록하세요.</p>'}</div><div class="lock">실제 배출 잠금 · 가상 시험만 가능</div><button class="primary wide" id="test">가상 배출 시험</button><button class="ghost wide" id="backCheck">이전</button></section>`;
+    if(stage===2)s=`<section class="panel hero"><div class="eyebrow">03 / COMPLETE</div><h1>가상 시험 완료</h1><p class="sub">실물 배출 및 실제 섭취는 발생하지 않았습니다.</p><button class="primary wide" data-go="홈">홈으로</button><button class="ghost wide" data-go="기록">기록 보기</button></section>`;
+  }
   if(tab==='루틴')s=
     `<section class="panel">
       <h1>복용 일정</h1>
@@ -552,7 +537,7 @@ function render(){
     </section>`;
   if(tab==='기록')s=
     `<section class="panel">
-      <h1>작동 기록</h1>
+      <h1>나의 루틴 기록</h1>${week()}<p class="muted">달력은 가상 시험 기록이며 실제 섭취 기록이 아닙니다.</p>
       <p class="muted">${data.history.length?data.history.length+'건의 가상 시험 기록 · 실제 배출 없음':'아직 기록이 없습니다.'}</p>
       <div class="rows">${data.history.length?data.history.slice().reverse().map(x=>`<div class="row"><span>가상 시험 · 배출 미확인</span><small>${esc(x)}</small></div>`).join(''):'<p class="muted">기록 없음</p>'}</div>
     </section>`;
@@ -560,7 +545,7 @@ function render(){
     `<section class="panel">
       <h1>설정</h1>
       <div class="rows">
-        <div class="row"><span>버전</span><b>0.6.1 Tablet Lab</b></div>
+        <div class="row"><span>버전</span><b>0.7 Wellness Preview</b></div>
         <div class="row"><span>연결 상태</span><span class="linkState muted"></span></div>
         ${[['기본 홈 앱','homeSettings','선택'],['Wi-Fi / 핫스팟','wifiSettings','연결'],['Bluetooth','bluetoothSettings','설정'],['기기 재검색','retryLink','검색'],['온라인 업데이트','checkUpdate','확인'],['Android 시스템 / 홈 앱 해제','systemSettings','설정']].map(x=>`<div class="row"><span>${x[0]}</span><button class="ghost tiny" data-system="${x[1]}">${x[2]}</button></div>`).join('')}
       </div>
@@ -594,8 +579,11 @@ function render(){
     const slots=data.slots.map((_,i)=>({name:f.get('n'+i).trim(),qty:Number(f.get('q'+i))}));
     if(persist({...data,slots}))go('홈');
   };
+  document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{mood=b.dataset.mood;render()});
+  if($('#review'))$('#review').onclick=()=>{stage=1;render()};
+  if($('#backCheck'))$('#backCheck').onclick=()=>{stage=0;render()};
   if($('#test'))$('#test').onclick=()=>{
-    if(confirm('가상 시험만 기록할까요?')&&persist({...data,history:[...data.history,new Date().toLocaleString('ko-KR')]}))go('기록');
+    if(confirm('가상 시험만 기록할까요?')&&persist({...data,history:[...data.history,new Date().toLocaleString('ko-KR')],wellness:[...(Array.isArray(data.wellness)?data.wellness:[]),{date:new Date().toISOString(),mood,kind:'simulation'}]})){stage=2;render()}
   };
   if($('#sleep'))$('#sleep').onclick=()=>{$('#standby').hidden=false;tick()};
   setLink(link);
@@ -605,6 +593,7 @@ function wake(){$('#standby').hidden=true}
 $('#wake').onclick=wake;
 $('#standby').addEventListener('click',wake);
 render();
+$('#standby').hidden=false;
 setInterval(tick,1000);
 </script>
 </body>
