@@ -41,8 +41,9 @@ jobs:
       - name: Configure public release metadata
         env:
           DOSE_BASE_URL: ${{ steps.pages.outputs.base_url }}
-          DOSE_PUBLIC_KEY: ${{ vars.DOSE_PUBLIC_KEY }}
+          DOSE_PUBLIC_KEY: MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAutoLQZ2KiP3n6sm3Bv11UmxzA1J/OwPH+r40VPJ8gz78mbn1u3FPdn3gUkoRdvytAJKbLflc7kOzIkHZYwX+Uz3Yt3qXyKqwuMeiYqkdPUEiXkI3CqmZM2CTNTmEai8vdNYlZzgYJsJFBbc2SFYE31qawLCDKc3II94sSDEC20oL1YTGNtYY1EzQucmmnaO7dc4Mfd5VQXRVdHniIw0pgFw7R4lFD7RCpCixoieJO8bRWhUT7kJUSD/xZ/JjRz34Yo5Bq4P6adgakwZ3k54UEXS3n0iy0R5BX67Uz8rUFo48gS+aRNEDKs3opguWOdVSrYi1k0nFjqBQwK+howGmFOih0Z+JmIB92cLwYpvrc7+JknsFNwHLw8mHPqdY6OfCbMajh5n/di2p3mXKnwXYCvKTcWtb7hVbbT1UXE562OxYxkLvzGORpc55jAJ3EsMOZDaJ4WWGju7SGzchP59biPxM7Urwb+8qx80X08Rxjg90IaAZDt9LVvE2E051zSrlAgMBAAE=
         run: python3 release/prepare.py
+      - uses: android-actions/setup-android@v3
       - name: Build APK
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
@@ -53,10 +54,11 @@ jobs:
           APK_KEY_B64: ${{ secrets.APK_KEY_B64 }}
           APK_PASSWORD: ${{ secrets.APK_PASSWORD }}
           MANIFEST_KEY_B64: ${{ secrets.MANIFEST_KEY_B64 }}
-          DOSE_PUBLIC_KEY: ${{ vars.DOSE_PUBLIC_KEY }}
+          DOSE_PUBLIC_KEY: MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAutoLQZ2KiP3n6sm3Bv11UmxzA1J/OwPH+r40VPJ8gz78mbn1u3FPdn3gUkoRdvytAJKbLflc7kOzIkHZYwX+Uz3Yt3qXyKqwuMeiYqkdPUEiXkI3CqmZM2CTNTmEai8vdNYlZzgYJsJFBbc2SFYE31qawLCDKc3II94sSDEC20oL1YTGNtYY1EzQucmmnaO7dc4Mfd5VQXRVdHniIw0pgFw7R4lFD7RCpCixoieJO8bRWhUT7kJUSD/xZ/JjRz34Yo5Bq4P6adgakwZ3k54UEXS3n0iy0R5BX67Uz8rUFo48gS+aRNEDKs3opguWOdVSrYi1k0nFjqBQwK+howGmFOih0Z+JmIB92cLwYpvrc7+JknsFNwHLw8mHPqdY6OfCbMajh5n/di2p3mXKnwXYCvKTcWtb7hVbbT1UXE562OxYxkLvzGORpc55jAJ3EsMOZDaJ4WWGju7SGzchP59biPxM7Urwb+8qx80X08Rxjg90IaAZDt9LVvE2E051zSrlAgMBAAE=
         shell: bash
         run: |
           set -euo pipefail
+          test -n "$APK_KEY_B64" && test -n "$APK_PASSWORD" && test -n "$MANIFEST_KEY_B64" || { echo 'Existing signing secrets must be configured'; exit 1; }
           umask 077
           k=$(mktemp -d); trap 'rm -rf "$k"' EXIT
           printf '%s' "$APK_KEY_B64" | base64 -d > "$k/app.p12"
