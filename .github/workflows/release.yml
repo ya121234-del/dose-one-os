@@ -1,5 +1,8 @@
 name: Build and publish DOSE ONE lab
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
   workflow_dispatch:
     inputs:
       version_code:
@@ -22,8 +25,8 @@ jobs:
       contents: read
       pages: read
     env:
-      DOSE_VERSION_CODE: ${{ inputs.version_code }}
-      DOSE_VERSION_NAME: ${{ inputs.version_name }}
+      DOSE_VERSION_CODE: ${{ inputs.version_code || '12' }}
+      DOSE_VERSION_NAME: ${{ inputs.version_name || '0.7-wellness-lab' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -63,7 +66,12 @@ jobs:
           "$tools/zipalign" -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$k/aligned.apk"
           "$tools/apksigner" sign --ks "$k/app.p12" --ks-key-alias doseone --ks-pass env:APK_PASSWORD --key-pass env:APK_PASSWORD --out "$k/signed.apk" "$k/aligned.apk"
           "$tools/apksigner" verify --verbose "$k/signed.apk"
+          old=$("$tools/apksigner" verify --print-certs docs/dose-one-11.apk | grep "certificate SHA-256 digest:")
+          new=$("$tools/apksigner" verify --print-certs "$k/signed.apk" | grep "certificate SHA-256 digest:")
+          test "$old" = "$new"
+          openssl dgst -sha256 -verify <(openssl pkey -in "$k/manifest.pem" -pubout) -signature docs/manifest.sig docs/manifest
           SIGNED_APK="$k/signed.apk" MANIFEST_KEY_FILE="$k/manifest.pem" python3 release/package.py
+          cp -n docs/*.apk dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
