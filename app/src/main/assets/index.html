@@ -48,7 +48,7 @@ body{
   text-rendering:optimizeLegibility;
 }
 body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  content:'';position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   background:
     radial-gradient(58% 48% at 10% 0%, rgba(255,176,108,.20), transparent 70%),
     radial-gradient(52% 46% at 98% 10%, rgba(214,102,66,.16), transparent 72%),
@@ -318,7 +318,7 @@ nav button.active{
 
 /* ── standby ──────────────────────────────────────────── */
 .screen{
-  position:fixed;inset:0;z-index:20;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:20;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:7vh 6vw;
   background:
