@@ -1,5 +1,5 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.doseone.lab'; compileSdk 35
- defaultConfig { applicationId 'com.doseone.lab'; minSdk 23; targetSdk 32; versionCode 11; versionName '0.6.1-tablet-lab' }
+ defaultConfig { applicationId 'com.doseone.lab'; minSdk 23; targetSdk 32; versionCode 12; versionName '0.7-wellness-lab' }
  lint { checkReleaseBuilds false; abortOnError false }
 }

@@ -2,5 +2,5 @@ package com.doseone.lab;
 final class UpdateConfig {
  static final String MANIFEST_URL="https://ya121234-del.github.io/dose-one-os/manifest";
  static final String PUBLIC_KEY="MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAutoLQZ2KiP3n6sm3Bv11UmxzA1J/OwPH+r40VPJ8gz78mbn1u3FPdn3gUkoRdvytAJKbLflc7kOzIkHZYwX+Uz3Yt3qXyKqwuMeiYqkdPUEiXkI3CqmZM2CTNTmEai8vdNYlZzgYJsJFBbc2SFYE31qawLCDKc3II94sSDEC20oL1YTGNtYY1EzQucmmnaO7dc4Mfd5VQXRVdHniIw0pgFw7R4lFD7RCpCixoieJO8bRWhUT7kJUSD/xZ/JjRz34Yo5Bq4P6adgakwZ3k54UEXS3n0iy0R5BX67Uz8rUFo48gS+aRNEDKs3opguWOdVSrYi1k0nFjqBQwK+howGmFOih0Z+JmIB92cLwYpvrc7+JknsFNwHLw8mHPqdY6OfCbMajh5n/di2p3mXKnwXYCvKTcWtb7hVbbT1UXE562OxYxkLvzGORpc55jAJ3EsMOZDaJ4WWGju7SGzchP59biPxM7Urwb+8qx80X08Rxjg90IaAZDt9LVvE2E051zSrlAgMBAAE=";
- static final int CURRENT=11;
+ static final int CURRENT=12;
 }
